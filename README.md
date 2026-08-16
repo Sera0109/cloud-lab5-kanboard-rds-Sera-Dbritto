@@ -1,2 +1,162 @@
-# cloud-lab5-kanboard-rds-Sera-Dbritto
-Cloud Computing Lab 5 - Kanboard EC2 with RDS PostgreSQL
+# Cloud Computing Lab 5 – Kanboard with RDS PostgreSQL
+
+## Objective
+
+To deploy and connect the Lab 4 Kanboard application running on Amazon EC2 to Amazon RDS PostgreSQL and demonstrate all CRUD operations using the deployed database.
+
+## Architecture
+
+Internet  
+↓  
+Amazon EC2  
+↓  
+Nginx + PHP-FPM + Kanboard  
+↓  
+TCP Port 5432  
+↓  
+Amazon RDS PostgreSQL  
+↓  
+Kanboard Relational Database
+
+## AWS Services Used
+
+- Amazon EC2
+- Amazon RDS PostgreSQL
+- Amazon VPC
+- AWS Security Groups
+
+## EC2 Application
+
+**Application:** Kanboard
+
+The Kanboard application from Lab 4 is deployed on an Amazon EC2 instance. The application is accessed through the EC2 public URL.
+
+## Database Deployment Steps
+
+1. Created an Amazon RDS PostgreSQL database named `kanboard-lab5-db`.
+2. Selected PostgreSQL as the database engine.
+3. Created the `kanboard` database.
+4. Used the same VPC as the EC2 instance.
+5. Set Public Access to **No**.
+6. Created a dedicated RDS Security Group named `kanboard-lab5-rds-sg`.
+7. Configured the RDS Security Group to allow PostgreSQL TCP port `5432` only from the EC2 Security Group `kanboard-sg`.
+8. Enabled RDS encryption using the default AWS-managed KMS key.
+9. Set the automated backup retention period to 1 day.
+10. Verified that the RDS database became available.
+
+## RDS Database Configuration
+
+- **Database Engine:** PostgreSQL
+- **Database Name:** `kanboard`
+- **Port:** `5432`
+- **Public Access:** No
+- **VPC:** Same VPC as EC2
+- **Encryption:** Enabled
+- **Backup Retention:** 1 day
+
+## Database Schema
+
+The RDS PostgreSQL database contains the Kanboard relational schema with multiple tables, including:
+
+- `projects`
+- `users`
+- `tasks`
+- `comments`
+- `settings`
+- `groups`
+
+The database therefore satisfies the minimum requirement of two tables.
+
+The schema was verified using the PostgreSQL client with the `\dt` command.
+
+## Database Connection Steps
+
+1. Obtained the RDS PostgreSQL endpoint.
+2. Verified connectivity from the EC2 instance to RDS on TCP port `5432`.
+3. Installed the PostgreSQL client on the EC2 instance.
+4. Connected from EC2 to the RDS PostgreSQL database using `psql`.
+5. Verified the database connection using:
+
+   `SELECT current_database(), current_user;`
+
+6. Configured the Kanboard application to use the RDS PostgreSQL database.
+7. Updated the Kanboard database configuration with the RDS connection details.
+8. Used the following database parameters:
+
+   - `DB_DRIVER`: `postgres`
+   - `DB_HOSTNAME`: RDS endpoint
+   - `DB_NAME`: `kanboard`
+   - `DB_USERNAME`: `kanboard`
+   - `DB_PORT`: `5432`
+
+9. Opened the Kanboard application through the EC2 public URL.
+10. Verified that the Kanboard application was working with the RDS PostgreSQL database.
+
+## Security Configuration
+
+The RDS Security Group allows PostgreSQL TCP port `5432` only from the EC2 Security Group `kanboard-sg`.
+
+Public access through `0.0.0.0/0` is not allowed.
+
+Therefore, the RDS database is not directly accessible from the public Internet.
+
+## CRUD Demonstration
+
+All CRUD operations were demonstrated through the running Kanboard application.
+
+### Create
+
+Created a project named:
+
+`Lab 5 CRUD Test`
+
+### Read
+
+Opened and viewed the created project through the Kanboard application.
+
+### Update
+
+Updated the project name from:
+
+`Lab 5 CRUD Test`
+
+to:
+
+`Lab 5 CRUD Test Updated`
+
+### Delete
+
+Deleted the project successfully and verified that it was no longer present.
+
+## CRUD Result
+
+| Operation | Result |
+|---|---|
+| Create | Successfully created a project |
+| Read | Successfully viewed the project |
+| Update | Successfully updated the project |
+| Delete | Successfully deleted the project |
+
+## EC2 Application URL
+
+The Kanboard application is accessed using the public IPv4 address of the EC2 instance.
+
+**EC2 URL:** `http://54.83.92.69/`
+
+## Evidence
+
+The following evidence was collected:
+
+1. EC2 Kanboard application running.
+2. RDS PostgreSQL database deployed and available.
+3. RDS Security Group showing PostgreSQL port `5432` allowed only from the EC2 Security Group.
+4. Successful EC2-to-RDS PostgreSQL connection.
+5. RDS database schema showing multiple Kanboard tables.
+6. CREATE operation through Kanboard.
+7. READ operation through Kanboard.
+8. UPDATE operation through Kanboard.
+9. DELETE operation through Kanboard.
+
+## Result
+
+The Lab 4 Kanboard application running on Amazon EC2 was successfully connected to Amazon RDS PostgreSQL. The RDS database contains the required relational schema, and database connectivity was verified from the EC2 instance. The RDS Security Group was configured to allow PostgreSQL access only from the EC2 Security Group. All four CRUD operations—Create, Read, Update and Delete—were successfully demonstrated through the running Kanboard application.
