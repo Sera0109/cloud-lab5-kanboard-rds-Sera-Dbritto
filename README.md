@@ -162,8 +162,6 @@ The following evidence was collected:
 
 The Lab 4 Kanboard application running on Amazon EC2 was successfully connected to Amazon RDS PostgreSQL. The RDS database contains the required relational schema, and database connectivity was verified from the EC2 instance. The RDS Security Group was configured to allow PostgreSQL access only from the EC2 Security Group. All four CRUD operations—Create, Read, Update and Delete—were successfully demonstrated through the running Kanboard application.
 
-
-
 # Assignment 2 – DynamoDB CRUD Application
 
 ## Objective
@@ -186,10 +184,18 @@ Amazon DynamoDB
 
 ## AWS Services Used
 
-- Amazon EC2
-- Amazon DynamoDB
-- AWS IAM
-- Amazon VPC
+* Amazon EC2
+* Amazon DynamoDB
+* AWS IAM
+* Amazon VPC
+
+## DynamoDB Database Deployment
+
+1. Created an Amazon DynamoDB table named `lab5-assignment2-Sera-Dbritto`.
+2. Created `id` as the partition key with String (S) type.
+3. No sort key was used.
+4. Added sample data to the DynamoDB table.
+5. Verified that the DynamoDB table was available.
 
 ## DynamoDB Table
 
@@ -201,13 +207,13 @@ The DynamoDB table contains sample data demonstrating five different DynamoDB at
 
 ## Datatypes Used
 
-| Attribute | DynamoDB Type | Example |
-|---|---|---|
-| name | String (S) | Assignment2 Test |
-| age | Number (N) | 21 |
-| active | Boolean (BOOL) | true |
-| skills | List (L) | Cloud, Python, AWS |
-| address | Map (M) | Mumbai, India |
+| Attribute | DynamoDB Type  | Example            |
+| --------- | -------------- | ------------------ |
+| name      | String (S)     | Assignment2 Test   |
+| age       | Number (N)     | 21                 |
+| active    | Boolean (BOOL) | true               |
+| skills    | List (L)       | Cloud, Python, AWS |
+| address   | Map (M)        | Mumbai, India      |
 
 ## IAM Security
 
@@ -221,14 +227,35 @@ The application accesses DynamoDB through the EC2 IAM Role. No AWS access keys o
 
 A PHP-based DynamoDB CRUD application was deployed on the existing EC2 instance.
 
-The application performs all four CRUD operations:
+The application was created in:
 
-- Create
-- Read
-- Update
-- Delete
+`/var/www/dynamodb-app`
+
+The AWS SDK for PHP was installed using Composer.
+
+Nginx was configured to serve the application on port `8080`.
+
+## Database Connection
+
+The PHP application connects to Amazon DynamoDB using the AWS SDK for PHP and the EC2 IAM Role.
+
+The application uses:
+
+* **AWS Service:** DynamoDB
+* **Region:** `us-east-1`
+* **Table:** `lab5-assignment2-Sera-Dbritto`
+* **Authentication:** EC2 IAM Role
+
+The connection was verified from the EC2 instance and the application successfully accessed the DynamoDB table.
 
 ## CRUD Demonstration
+
+The application performs all four CRUD operations:
+
+* Create
+* Read
+* Update
+* Delete
 
 ### Create
 
@@ -240,7 +267,7 @@ The created record was displayed through the application.
 
 ### Update
 
-The record name and age were updated successfully.
+The record age was updated successfully.
 
 ### Delete
 
@@ -250,6 +277,23 @@ The record was deleted successfully and verified that it was no longer displayed
 
 `http://54.83.92.69:8080/`
 
+## Evidence
+
+The following evidence was collected:
+
+* EC2 application running
+* DynamoDB table deployed
+* Five DynamoDB datatypes
+* EC2 IAM Role used for DynamoDB access
+* Create operation
+* Read operation
+* Update operation
+* Delete operation
+
 ## Result
 
 The DynamoDB database was successfully connected to the PHP application running on Amazon EC2. The application demonstrated all four CRUD operations and the database contained five different DynamoDB attribute types: String, Number, Boolean, List and Map.
+
+
+
+
